@@ -19,3 +19,13 @@ $routes->group('api/roles', ['namespace' => 'App\Controllers\Security', 'filter'
     $routes->put('(:num)', 'RoleController::update/$1');
     $routes->delete('(:num)', 'RoleController::delete/$1');
 });
+
+
+// Rutas de Módulos (protegidas)
+$routes->group('api/modules', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'ModuleController::showAll');
+    $routes->get('(:num)', 'ModuleController::showId/$1');
+    $routes->post('/', 'ModuleController::create');
+    $routes->put('(:num)', 'ModuleController::update/$1');
+    $routes->delete('(:num)', 'ModuleController::delete/$1');
+});
