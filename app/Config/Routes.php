@@ -29,3 +29,13 @@ $routes->group('api/modules', ['namespace' => 'App\Controllers\Security', 'filte
     $routes->put('(:num)', 'ModuleController::update/$1');
     $routes->delete('(:num)', 'ModuleController::delete/$1');
 });
+
+
+// Rutas de Permisos (protegidas)
+$routes->group('api/permissions', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'PermissionController::showAll');
+    $routes->get('(:num)', 'PermissionController::showId/$1');
+    $routes->post('/', 'PermissionController::create');
+    $routes->put('(:num)', 'PermissionController::update/$1');
+    $routes->delete('(:num)', 'PermissionController::delete/$1');
+});
