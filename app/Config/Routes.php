@@ -1,15 +1,19 @@
-﻿<?php
+<?php
 
 use CodeIgniter\Router\RouteCollection;
 
-/** @var RouteCollection $routes */
+/**
+ * @var RouteCollection $routes
+ */
 $routes->get('/', 'Home::index');
 
 // Rutas de Autenticación
 $routes->group('api/auth', ['namespace' => 'App\Controllers\Auth'], function ($routes) {
     $routes->post('login', 'AuthController::login');
     $routes->get('me', 'AuthController::me');
+    $routes->get('permissions', 'AuthController::permissions');
 });
+
 
 // Rutas de Roles (protegidas con JWT)
 $routes->group('api/roles', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
@@ -20,17 +24,6 @@ $routes->group('api/roles', ['namespace' => 'App\Controllers\Security', 'filter'
     $routes->delete('(:num)', 'RoleController::delete/$1');
 });
 
-
-// Rutas de Módulos (protegidas)
-$routes->group('api/modules', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
-    $routes->get('/', 'ModuleController::showAll');
-    $routes->get('(:num)', 'ModuleController::showId/$1');
-    $routes->post('/', 'ModuleController::create');
-    $routes->put('(:num)', 'ModuleController::update/$1');
-    $routes->delete('(:num)', 'ModuleController::delete/$1');
-});
-
-
 // Rutas de Permisos (protegidas)
 $routes->group('api/permissions', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
     $routes->get('/', 'PermissionController::showAll');
@@ -40,6 +33,14 @@ $routes->group('api/permissions', ['namespace' => 'App\Controllers\Security', 'f
     $routes->delete('(:num)', 'PermissionController::delete/$1');
 });
 
+// Rutas de Módulos (protegidas)
+$routes->group('api/modules', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'ModuleController::showAll');
+    $routes->get('(:num)', 'ModuleController::showId/$1');
+    $routes->post('/', 'ModuleController::create');
+    $routes->put('(:num)', 'ModuleController::update/$1');
+    $routes->delete('(:num)', 'ModuleController::delete/$1');
+}); 
 
 // Rutas de Usuarios (protegidas)
 $routes->group('api/users', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
