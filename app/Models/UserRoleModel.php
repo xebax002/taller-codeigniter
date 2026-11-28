@@ -6,22 +6,18 @@ use CodeIgniter\Model;
 
 class UserRoleModel extends Model
 {
-    protected $table            = 'userroles';
+    protected $table            = 'user_role';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields    = ['user_id','role_id','status_id'];
 
     protected bool $allowEmptyInserts = false;
-    protected bool $updateOnlyChanged = true;
-
-    protected array $casts = [];
-    protected array $castHandlers = [];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
@@ -43,4 +39,13 @@ class UserRoleModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+     public function getRolesByUserId(int $userId)
+    {
+        return $this->select('role.id, role.name, role.description')
+                    ->join('role', 'role.id = user_role.role_id')
+                    ->where('user_role.user_id', $userId)
+                    ->where('user_role.status_id', 1)
+                    ->findAll();
+    }
 }

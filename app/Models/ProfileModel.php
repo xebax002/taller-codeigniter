@@ -6,22 +6,18 @@ use CodeIgniter\Model;
 
 class ProfileModel extends Model
 {
-    protected $table            = 'profiles';
+    protected $table            = 'profile';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields    = ['user_id','first_name','last_name','address','phone','document_type_id','document_number','photo_url','birth_date'];
 
     protected bool $allowEmptyInserts = false;
-    protected bool $updateOnlyChanged = true;
-
-    protected array $casts = [];
-    protected array $castHandlers = [];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
@@ -43,4 +39,9 @@ class ProfileModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+     public function getByUserId(int $userId)
+    {
+        return $this->where('user_id', $userId)->first();
+    }
 }
