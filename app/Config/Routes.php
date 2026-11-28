@@ -39,3 +39,13 @@ $routes->group('api/permissions', ['namespace' => 'App\Controllers\Security', 'f
     $routes->put('(:num)', 'PermissionController::update/$1');
     $routes->delete('(:num)', 'PermissionController::delete/$1');
 });
+
+
+// Rutas de Usuarios (protegidas)
+$routes->group('api/users', ['namespace' => 'App\Controllers\Security', 'filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'UserController::showAll');
+    $routes->get('(:num)', 'UserController::showId/$1');
+    $routes->post('/', 'UserController::create');
+    $routes->put('(:num)', 'UserController::update/$1');
+    $routes->delete('(:num)', 'UserController::delete/$1');
+});
